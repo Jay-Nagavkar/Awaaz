@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "test": "node --import ./scripts/test-register.mjs --test src/__tests__/*.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

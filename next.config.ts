@@ -32,6 +32,18 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), geolocation=(), microphone=(self)",
           },
+          {
+            key: "Content-Security-Policy",
+            value: [
+              "default-src 'self'",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+              "font-src 'self' https://fonts.gstatic.com data:",
+              "img-src 'self' data: blob: https://*.supabase.co",
+              "media-src 'self' data: blob:",
+              "connect-src 'self' https://*.supabase.co wss://*.supabase.co wss://platform-api.wisprflow.ai https://api.sarvam.ai",
+            ].join("; "),
+          },
         ],
       },
     ];
