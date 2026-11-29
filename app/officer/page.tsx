@@ -213,21 +213,22 @@ export default function OfficerConsolePage() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+    <div className="min-h-screen flex flex-col" style={{ background: "#FAFAF7", color: "#17130F" }}>
       {/* Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+      <header className="sticky top-[3px] z-30 border-b backdrop-blur-md" style={{ background: "rgba(255,255,255,0.95)", borderColor: "#E8E5E0" }}>
         <div className="mx-auto max-w-7xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors hover:opacity-80"
+              style={{ borderColor: "#E8E5E0", background: "white", color: "#3D3630" }}
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              Split Demo
+              Home
             </Link>
             <div className="flex items-center gap-2">
-              <ClipboardList className="h-5 w-5 text-slate-800" aria-hidden="true" />
-              <h1 className="text-base font-bold">Officer & Ward Console</h1>
+              <ClipboardList className="h-5 w-5" style={{ color: "#1E40C8" }} aria-hidden="true" />
+              <h1 className="text-base font-bold" style={{ fontFamily: "var(--font-heading)" }}>Officer & Ward Console</h1>
             </div>
             <DemoModeBadge
               dayOffset={dayOffset}
@@ -237,7 +238,8 @@ export default function OfficerConsolePage() {
 
           <Link
             href="/scoreboard"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:opacity-90"
+            style={{ background: "#1E40C8" }}
           >
             <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
             Public Scoreboard
@@ -260,11 +262,10 @@ export default function OfficerConsolePage() {
             <button
               type="button"
               onClick={() => setSelectedWardId("all")}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer ${
-                selectedWardId === "all"
-                  ? "bg-slate-900 text-white"
-                  : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
-              }`}
+              className="rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors"
+              style={selectedWardId === "all"
+                ? { background: "#17130F", color: "white" }
+                : { background: "white", border: "1px solid #E8E5E0", color: "#3D3630" }}
             >
               All Wards ({tickets.length})
             </button>
@@ -273,27 +274,26 @@ export default function OfficerConsolePage() {
                 key={w.id}
                 type="button"
                 onClick={() => setSelectedWardId(w.id)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer ${
-                  selectedWardId === w.id
-                    ? "bg-slate-900 text-white"
-                    : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
-                }`}
+                className="rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors"
+                style={selectedWardId === w.id
+                  ? { background: "#17130F", color: "white" }
+                  : { background: "white", border: "1px solid #E8E5E0", color: "#3D3630" }}
               >
                 {w.name} ({w.code})
               </button>
             ))}
           </div>
 
-          <div className="inline-flex items-center gap-1.5 text-xs text-slate-600">
-            <ShieldCheck className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-            Officers can only set <strong>Awaiting Citizen Confirmation</strong> — never direct close.
+          <div className="inline-flex items-center gap-1.5 text-xs" style={{ color: "#7A7570" }}>
+            <ShieldCheck className="h-4 w-4" style={{ color: "#1F4B43" }} aria-hidden="true" />
+            Officers can only set <strong style={{ color: "#17130F" }}>Awaiting Citizen Confirmation</strong> — never direct close.
           </div>
         </div>
 
         {/* Grid: Priority Queue (8 cols) + Callbacks & Clusters (4 cols) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <section className="lg:col-span-8 space-y-3" aria-label="Priority Queue">
-            <h2 className="text-sm font-bold text-slate-800">
+            <h2 className="text-sm font-bold" style={{ fontFamily: "var(--font-heading)", color: "#17130F" }}>
               Priority Queue (Urgency × Cluster Size × SLA Age)
             </h2>
             <OfficerQueue
@@ -309,18 +309,18 @@ export default function OfficerConsolePage() {
 
           <aside className="lg:col-span-4 space-y-5">
             {/* Simulated Pending Callbacks */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 shadow-xs">
+            <div className="rounded-[24px] border p-4 space-y-3" style={{ background: "white", borderColor: "#E8E5E0", boxShadow: "0 1px 4px rgba(23,19,15,0.06)" }}>
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-bold flex items-center gap-1.5">
-                  <PhoneOutgoing className="h-4 w-4 text-amber-600" aria-hidden="true" />
+                <h2 className="text-sm font-bold flex items-center gap-1.5" style={{ fontFamily: "var(--font-heading)" }}>
+                  <PhoneOutgoing className="h-4 w-4" style={{ color: "#7A4A12" }} aria-hidden="true" />
                   Simulated Callbacks
                 </h2>
-                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                <span className="chip chip-cream text-[10px]">
                   Day {dayOffset === 0 ? "3/7" : dayOffset}
                 </span>
               </div>
               {pendingCallbacks.length === 0 ? (
-                <p className="text-xs text-slate-500">
+                <p className="text-xs" style={{ color: "#7A7570" }}>
                   No pending callbacks at Day +{dayOffset}. Slide to Day 3 or Day 7, or mark a ticket fixed.
                 </p>
               ) : (
@@ -331,27 +331,30 @@ export default function OfficerConsolePage() {
                     return (
                       <div
                         key={cb.ticketId}
-                        className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 space-y-2"
+                        className="rounded-[16px] border p-3 space-y-2"
+                        style={{ borderColor: "#FDE68A", background: "#FEFCE8" }}
                       >
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-mono font-bold">#{cb.ticketCode}</span>
-                          <span className="font-semibold text-amber-900">
+                          <span className="font-mono font-bold" style={{ color: "#17130F" }}>#{cb.ticketCode}</span>
+                          <span className="font-semibold" style={{ color: "#92400E" }}>
                             Day {cb.callbackDay} Callback
                           </span>
                         </div>
-                        <p className="text-xs text-slate-700 line-clamp-2">{cb.summaryEn}</p>
+                        <p className="text-xs line-clamp-2" style={{ color: "#3D3630" }}>{cb.summaryEn}</p>
                         <div className="flex gap-2">
                           <button
                             type="button"
                             onClick={() => handleAction(t, "confirm_closed")}
-                            className="flex-1 rounded-lg bg-emerald-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-emerald-700 cursor-pointer"
+                            className="flex-1 rounded-[12px] px-2 py-1 text-[11px] font-semibold text-white cursor-pointer transition-colors hover:opacity-90"
+                            style={{ background: "#1F4B43" }}
                           >
                             Citizen: Yes Fixed
                           </button>
                           <button
                             type="button"
                             onClick={() => handleAction(t, "reopen")}
-                            className="flex-1 rounded-lg bg-rose-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-rose-700 cursor-pointer"
+                            className="flex-1 rounded-[12px] px-2 py-1 text-[11px] font-semibold text-white cursor-pointer transition-colors hover:opacity-90"
+                            style={{ background: "#DC2626" }}
                           >
                             Citizen: Not Fixed
                           </button>
@@ -364,8 +367,8 @@ export default function OfficerConsolePage() {
             </div>
 
             {/* Live Honesty Gap */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 shadow-xs">
-              <h2 className="text-sm font-bold">Honesty Gap at Day +{dayOffset}</h2>
+            <div className="rounded-[24px] border p-4 space-y-3" style={{ background: "white", borderColor: "#E8E5E0", boxShadow: "0 1px 4px rgba(23,19,15,0.06)" }}>
+              <h2 className="text-sm font-bold" style={{ fontFamily: "var(--font-heading)" }}>Honesty Gap at Day +{dayOffset}</h2>
               <div className="space-y-2.5">
                 {wardStats.map((w) => (
                   <div key={w.wardId} className="space-y-1">
@@ -373,20 +376,14 @@ export default function OfficerConsolePage() {
                       <span className="font-semibold">{w.wardName}</span>
                       <span className="font-mono text-[11px]">
                         Gap{" "}
-                        <strong className={w.honestyGap > 20 ? "text-rose-600" : "text-slate-800"}>
+                        <strong style={{ color: w.honestyGap > 20 ? "#991B1B" : "#17130F" }}>
                           {w.honestyGap}%
                         </strong>
                       </span>
                     </div>
-                    <div className="h-2 rounded-full bg-slate-100 overflow-hidden flex">
-                      <div
-                        className="bg-emerald-500 h-full transition-all"
-                        style={{ width: `${w.citizenConfirmedPct}%` }}
-                      />
-                      <div
-                        className="bg-amber-400 h-full transition-all"
-                        style={{ width: `${w.honestyGap}%` }}
-                      />
+                    <div className="h-2 rounded-full overflow-hidden flex" style={{ background: "#F1F1EA" }}>
+                      <div className="h-full transition-all" style={{ width: `${w.citizenConfirmedPct}%`, background: "#1F4B43" }} />
+                      <div className="h-full transition-all" style={{ width: `${w.honestyGap}%`, background: "#FCD34D" }} />
                     </div>
                   </div>
                 ))}
@@ -394,8 +391,8 @@ export default function OfficerConsolePage() {
             </div>
 
             {/* Active Clusters */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3 shadow-xs">
-              <h2 className="text-sm font-bold">Active Clusters</h2>
+            <div className="rounded-[24px] border p-4 space-y-3" style={{ background: "white", borderColor: "#E8E5E0", boxShadow: "0 1px 4px rgba(23,19,15,0.06)" }}>
+              <h2 className="text-sm font-bold" style={{ fontFamily: "var(--font-heading)" }}>Active Clusters</h2>
               <div className="space-y-2">
                 {clusters.map((c) => (
                   <ClusterCard key={c.id} cluster={c} />

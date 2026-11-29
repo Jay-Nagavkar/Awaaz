@@ -168,21 +168,22 @@ export default function ScoreboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+    <div className="min-h-screen flex flex-col" style={{ background: "#FAFAF7", color: "#17130F" }}>
       {/* Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+      <header className="sticky top-[3px] z-30 border-b backdrop-blur-md" style={{ background: "rgba(255,255,255,0.95)", borderColor: "#E8E5E0" }}>
         <div className="mx-auto max-w-7xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors hover:opacity-80"
+              style={{ borderColor: "#E8E5E0", background: "white", color: "#3D3630" }}
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              Split Demo
+              Home
             </Link>
             <div className="flex items-center gap-2">
-              <BarChart3 className="h-5 w-5 text-slate-800" aria-hidden="true" />
-              <h1 className="text-base font-bold">Public Transparency Scoreboard</h1>
+              <BarChart3 className="h-5 w-5" style={{ color: "#1E40C8" }} aria-hidden="true" />
+              <h1 className="text-base font-bold" style={{ fontFamily: "var(--font-heading)" }}>Public Transparency Scoreboard</h1>
             </div>
             <DemoModeBadge
               dayOffset={dayOffset}
@@ -194,7 +195,8 @@ export default function ScoreboardPage() {
             <button
               type="button"
               onClick={() => handleDownloadCSV("summary")}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors hover:opacity-80"
+              style={{ borderColor: "#E8E5E0", background: "white", color: "#3D3630" }}
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               Ward CSV
@@ -202,14 +204,16 @@ export default function ScoreboardPage() {
             <button
               type="button"
               onClick={() => handleDownloadCSV("tickets")}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors hover:opacity-80"
+              style={{ borderColor: "#E8E5E0", background: "white", color: "#3D3630" }}
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               Tickets CSV
             </button>
             <Link
               href="/officer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:opacity-90"
+              style={{ background: "#1E40C8" }}
             >
               <ClipboardList className="h-3.5 w-3.5" aria-hidden="true" />
               Officer Console
@@ -228,8 +232,8 @@ export default function ScoreboardPage() {
         />
 
         {/* Privacy Banner */}
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 flex items-center gap-2 text-xs text-emerald-950">
-          <ShieldCheck className="h-4 w-4 text-emerald-700 shrink-0" aria-hidden="true" />
+        <div className="rounded-[18px] border px-4 py-3 flex items-center gap-2.5 text-xs" style={{ borderColor: "#CFE8D8", background: "#F1F9F4", color: "#1F4B43" }}>
+          <ShieldCheck className="h-4 w-4 shrink-0" style={{ color: "#1F4B43" }} aria-hidden="true" />
           <span>
             <strong>Anonymous by Default:</strong> Zero citizen names, raw audio, or unmasked phone numbers appear on this public scoreboard or in CSV exports.
           </span>
@@ -237,58 +241,58 @@ export default function ScoreboardPage() {
 
         {/* KPI Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-              <FolderOpen className="h-4 w-4 text-slate-600" aria-hidden="true" />
+          <div className="rounded-[24px] border bg-white p-5" style={{ borderColor: "#E8E5E0", boxShadow: "0 1px 4px rgba(23,19,15,0.06)" }}>
+            <div className="flex items-center gap-2 text-xs font-semibold" style={{ color: "#7A7570" }}>
+              <FolderOpen className="h-4 w-4" aria-hidden="true" />
               Open / Active
             </div>
-            <p className="text-2xl font-extrabold mt-1">{totals.open}</p>
-            <p className="text-[11px] text-slate-500">of {totals.total} total tickets</p>
+            <p className="text-2xl font-extrabold mt-1" style={{ fontFamily: "var(--font-heading)" }}>{totals.open}</p>
+            <p className="text-[11px]" style={{ color: "#7A7570" }}>of {totals.total} total tickets</p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+          <div className="rounded-[24px] border bg-white p-5" style={{ borderColor: "#E8E5E0", boxShadow: "0 1px 4px rgba(23,19,15,0.06)" }}>
+            <div className="flex items-center gap-2 text-xs font-semibold" style={{ color: "#7A7570" }}>
               <AlertTriangle className="h-4 w-4 text-rose-600" aria-hidden="true" />
               Escalated
             </div>
-            <p className="text-2xl font-extrabold text-rose-600 mt-1">
+            <p className="text-2xl font-extrabold text-rose-600 mt-1" style={{ fontFamily: "var(--font-heading)" }}>
               {totals.escalated}
             </p>
-            <p className="text-[11px] text-slate-500">Auto-escalated or citizen reopened</p>
+            <p className="text-[11px]" style={{ color: "#7A7570" }}>Auto-escalated or citizen reopened</p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+          <div className="rounded-[24px] border bg-white p-5" style={{ borderColor: "#E8E5E0", boxShadow: "0 1px 4px rgba(23,19,15,0.06)" }}>
+            <div className="flex items-center gap-2 text-xs font-semibold" style={{ color: "#7A7570" }}>
+              <CheckCircle2 className="h-4 w-4" style={{ color: "#1F4B43" }} aria-hidden="true" />
               Citizen Confirmed
             </div>
-            <p className="text-2xl font-extrabold text-emerald-600 mt-1">
+            <p className="text-2xl font-extrabold mt-1" style={{ color: "#1F4B43", fontFamily: "var(--font-heading)" }}>
               {totals.confirmed}
             </p>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px]" style={{ color: "#7A7570" }}>
               vs {totals.claimed} officer-claimed fixed
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-              <BarChart3 className="h-4 w-4 text-amber-600" aria-hidden="true" />
+          <div className="rounded-[24px] border p-5" style={{ borderColor: "#E6DDFB", background: "#F7F4FF", boxShadow: "0 1px 4px rgba(23,19,15,0.06)" }}>
+            <div className="flex items-center gap-2 text-xs font-semibold" style={{ color: "#4B3B8C" }}>
+              <BarChart3 className="h-4 w-4" style={{ color: "#4B3B8C" }} aria-hidden="true" />
               Avg Honesty Gap
             </div>
-            <p className="text-2xl font-extrabold text-amber-700 mt-1">
+            <p className="text-2xl font-extrabold mt-1" style={{ color: "#7A4A12", fontFamily: "var(--font-heading)" }}>
               {totals.avgGap}%
             </p>
-            <p className="text-[11px] text-slate-500">Lower is more honest</p>
+            <p className="text-[11px]" style={{ color: "#4B3B8C" }}>Lower is more honest</p>
           </div>
         </div>
 
         {/* Recharts Closure Honesty Gap Visualization */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3 shadow-xs">
+        <section className="rounded-[24px] border bg-white p-5 space-y-3" style={{ borderColor: "#E8E5E0", boxShadow: "0 1px 4px rgba(23,19,15,0.06)" }}>
           <div>
-            <h2 className="text-sm font-bold text-slate-900">
+            <h2 className="text-sm font-bold" style={{ fontFamily: "var(--font-heading)" }}>
               Closure Honesty Gap by Ward
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs" style={{ color: "#7A7570" }}>
               Compares % of complaints officers marked fixed vs. % citizens confirmed fixed by voice.
             </p>
           </div>
@@ -296,9 +300,9 @@ export default function ScoreboardPage() {
         </section>
 
         {/* Ward Comparison Table */}
-        <section className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs">
-          <div className="p-5 border-b border-slate-200">
-            <h2 className="text-sm font-bold text-slate-900">
+        <section className="rounded-[24px] border bg-white overflow-hidden" style={{ borderColor: "#E8E5E0", boxShadow: "0 1px 4px rgba(23,19,15,0.06)" }}>
+          <div className="p-5 border-b" style={{ borderColor: "#E8E5E0" }}>
+            <h2 className="text-sm font-bold" style={{ fontFamily: "var(--font-heading)" }}>
               Side-by-Side Ward Comparison
             </h2>
           </div>

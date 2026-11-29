@@ -4,60 +4,115 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ============================================================
+   AWAAZ DESIGN TOKENS — Phase 2 Redesign
+   Light theme, hackathon-grade premium feel.
+   Inspired by: Wispr × Scaler "India Runs on Voice"
+   ============================================================ */
+
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* -- Awaaz brand palette -- */
+  --ink: #17130F;
+  --ink-soft: #3D3630;
+  --ink-muted: #7A7570;
+  --page: #FFFFFF;
+  --page-alt: #FAFAF7;
+  --page-cream: #FFFFF0;
+
+  /* CTA Blue */
+  --blue-cta: #1E40C8;
+  --blue-cta-hover: #1535B0;
+  --blue-highlight: #E6EEFF;
+  --blue-border: #BFD0FF;
+
+  /* Lavender panel */
+  --lavender: #F7F4FF;
+  --lavender-border: #E6DDFB;
+  --lavender-text: #4B3B8C;
+
+  /* Deep green + mint */
+  --green-deep: #1F4B43;
+  --mint: #F1F9F4;
+  --mint-border: #CFE8D8;
+  --mint-text: #1F4B43;
+
+  /* Pastel chips */
+  --cream-chip: #FFF1DC;
+  --cream-chip-text: #7A4A12;
+  --greige: #F1F1EA;
+  --greige-text: #5A5248;
+  --lilac: #E9DAFF;
+  --lilac-text: #5B3A9C;
+  --pink: #F8D5EF;
+  --pink-text: #8C2E6E;
+
+  /* Status colors */
+  --amber: #FEFCE8;
+  --amber-border: #FDE68A;
+  --amber-text: #92400E;
+  --red-soft: #FEF2F2;
+  --red-border: #FCA5A5;
+  --red-text: #991B1B;
+  --emerald-soft: #ECFDF5;
+  --emerald-border: #6EE7B7;
+  --emerald-text: #065F46;
+
+  /* Radius */
+  --radius-card: 24px;
+  --radius-card-lg: 28px;
+  --radius-pill: 999px;
+  --radius-btn: 14px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 4px rgba(23,19,15,0.06), 0 4px 16px rgba(23,19,15,0.04);
+  --shadow-card-hover: 0 4px 20px rgba(23,19,15,0.10);
+  --shadow-blue: 0 4px 20px rgba(30,64,200,0.18);
+
+  /* ---- shadcn/ui token bridge ---- */
+  --background: #FFFFFF;
+  --foreground: #17130F;
+  --card: #FFFFFF;
+  --card-foreground: #17130F;
+  --popover: #FFFFFF;
+  --popover-foreground: #17130F;
+  --primary: #1E40C8;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F7F4FF;
+  --secondary-foreground: #17130F;
+  --muted: #FAFAF7;
+  --muted-foreground: #7A7570;
+  --accent: #E6EEFF;
+  --accent-foreground: #1E40C8;
+  --destructive: #DC2626;
+  --border: #E8E5E0;
+  --input: #E8E5E0;
+  --ring: #1E40C8;
+  --radius: 0.875rem;
+
+  --chart-1: #1E40C8;
+  --chart-2: #1F4B43;
+  --chart-3: #7A4A12;
+  --chart-4: #5B3A9C;
+  --chart-5: #8C2E6E;
+}
+
+/* Force light theme — no dark mode for this hackathon app */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #FFFFFF;
+    --foreground: #17130F;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-noto-sans), "Noto Sans", system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", var(--font-noto-sans), "Noto Sans", system-ui, sans-serif;
+  --font-serif: var(--font-instrument), "Instrument Serif", Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-heading: var(--font-noto-sans), "Noto Sans", system-ui, sans-serif;
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
+  --font-heading: var(--font-jakarta), "Plus Jakarta Sans", var(--font-noto-sans), system-ui, sans-serif;
+  --font-indic: var(--font-noto-sans), "Noto Sans Devanagari", "Noto Sans", system-ui, sans-serif;
+
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -74,70 +129,197 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+  --radius-3xl: 32px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-noto-sans), "Noto Sans", system-ui, sans-serif;
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
+/* ============================================================
+   GLOBAL BASE STYLES
+   ============================================================ */
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--page);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground;
+    min-height: 100vh;
   }
-  html {
-    @apply font-sans;
+
+  /* Citizen-facing text: minimum 20px */
+  .citizen-text {
+    font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+    line-height: 1.65;
+  }
+
+  /* Indic script rendering */
+  .indic {
+    font-family: var(--font-indic);
+    font-feature-settings: "kern" 1;
+  }
+
+  /* Serif accent for sub-labels */
+  .serif-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+  }
+
+  /* Thin blue top accent bar */
+  .top-accent-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #1E40C8 0%, #6C8FEF 50%, #1E40C8 100%);
+    z-index: 100;
+  }
+
+  /* Focus rings — WCAG AA */
+  *:focus-visible {
+    outline: 2px solid var(--blue-cta);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* ============================================================
+   AWAAZ COMPONENT TOKENS
+   ============================================================ */
+
+/* Card styles */
+.awaaz-card {
+  background: white;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease;
+}
+.awaaz-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.awaaz-card-lavender {
+  background: var(--lavender);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--lavender-border);
+}
+
+.awaaz-card-mint {
+  background: var(--mint);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--mint-border);
+}
+
+/* Pill chips */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+.chip-cream { background: var(--cream-chip); color: var(--cream-chip-text); }
+.chip-greige { background: var(--greige); color: var(--greige-text); }
+.chip-lilac { background: var(--lilac); color: var(--lilac-text); }
+.chip-pink { background: var(--pink); color: var(--pink-text); }
+.chip-blue { background: var(--blue-highlight); color: var(--blue-cta); }
+.chip-mint { background: var(--mint); color: var(--mint-text); border: 1px solid var(--mint-border); }
+
+/* CTA button */
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--blue-cta);
+  color: white;
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+  box-shadow: var(--shadow-blue);
+}
+.btn-cta:hover {
+  background: var(--blue-cta-hover);
+  transform: translateY(-1px);
+}
+.btn-cta:active { transform: translateY(0); }
+
+/* Blue highlighted word */
+.highlight-word {
+  display: inline;
+  background: var(--blue-highlight);
+  color: var(--blue-cta);
+  padding: 0.08em 0.2em;
+  border-radius: 6px;
+}
+
+/* Voice orb glow rings */
+@keyframes orbPulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.1; transform: scale(1.3); }
+}
+.orb-ring {
+  animation: orbPulse 2s ease-in-out infinite;
+}
+
+/* Waveform bar */
+@keyframes waveBar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+/* Skeleton loaders */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #F1F1EA 25%, #E8E5E0 50%, #F1F1EA 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* SLA countdown urgency */
+.sla-urgent { color: #991B1B; font-weight: 700; }
+.sla-warning { color: #92400E; }
+.sla-ok { color: var(--mint-text); }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .awaaz-card {
+    border-radius: 16px;
+  }
+  .citizen-text {
+    font-size: 1.0625rem;
   }
 }

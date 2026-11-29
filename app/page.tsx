@@ -18,6 +18,8 @@ import {
   ClipboardList,
   Sparkles,
   FileSearch,
+  Mic,
+  ArrowRight,
 } from "lucide-react";
 import type {
   Language,
@@ -50,27 +52,27 @@ import { AuditTrailDrawer } from "@/components/AuditTrailDrawer";
 import { useVoiceSession } from "@/hooks/useVoiceSession";
 
 // ============================================================
-// STATUS BADGE HELPER
+// STATUS BADGE CONFIG (new design tokens)
 // ============================================================
 
-const STATUS_BADGE: Record<string, { label: string; cls: string }> = {
-  open: { label: "Open", cls: "bg-slate-100 text-slate-800 border-slate-200" },
-  assigned: { label: "Assigned", cls: "bg-sky-50 text-sky-800 border-sky-200" },
+const STATUS_BADGE: Record<string, { label: string; chipClass: string }> = {
+  open: { label: "Open", chipClass: "chip chip-greige" },
+  assigned: { label: "Assigned", chipClass: "chip chip-blue" },
   awaiting_citizen_confirmation: {
-    label: "Awaiting Citizen Voice Check",
-    cls: "bg-amber-50 text-amber-900 border-amber-300 font-semibold",
+    label: "Awaiting Voice Check",
+    chipClass: "chip chip-cream",
   },
   confirmed_closed: {
-    label: "Confirmed Closed",
-    cls: "bg-emerald-50 text-emerald-900 border-emerald-300",
+    label: "Confirmed Closed ✓",
+    chipClass: "chip chip-mint",
   },
   reopened_escalated: {
     label: "Reopened & Escalated",
-    cls: "bg-red-50 text-red-900 border-red-300 font-semibold",
+    chipClass: "chip chip-pink",
   },
   deleted_by_citizen: {
-    label: "Deleted by Citizen",
-    cls: "bg-zinc-100 text-zinc-500 border-zinc-200",
+    label: "Deleted",
+    chipClass: "chip",
   },
 };
 
@@ -109,9 +111,7 @@ export default function HomePage() {
       .catch(() => {
         if (active) setIsOfflineFallback(true);
       });
-    return () => {
-      active = false;
-    };
+    return () => { active = false; };
   }, []);
 
   const voice = useVoiceSession({
@@ -162,29 +162,15 @@ export default function HomePage() {
     setTickets((prev) =>
       prev.map((t) =>
         t.id === ticket.id
-          ? {
-              ...t,
-              status: "awaiting_citizen_confirmation",
-              officerMarkedFixedAt: now,
-              updatedAt: now,
-            }
+          ? { ...t, status: "awaiting_citizen_confirmation", officerMarkedFixedAt: now, updatedAt: now }
           : t
       )
     );
   };
 
-  // Compute live Closure Honesty Gap, SLAs & pending callbacks from simulated dayOffset
   const wardStats = useMemo(() => {
     return DEMO_WARDS.map((w) =>
-      computeWardHonestyStats(
-        w.id,
-        w.name,
-        w.code,
-        w.officerName,
-        tickets,
-        w.avgSlaDays,
-        dayOffset
-      )
+      computeWardHonestyStats(w.id, w.name, w.code, w.officerName, tickets, w.avgSlaDays, dayOffset)
     );
   }, [tickets, dayOffset]);
 
@@ -198,53 +184,51 @@ export default function HomePage() {
     [tickets, dayOffset]
   );
 
-  const escalatedCount = slas.filter(
-    (s) => s.escalationLevel > 0 || s.shouldAutoEscalate
-  ).length;
-
+  const escalatedCount = slas.filter((s) => s.escalationLevel > 0 || s.shouldAutoEscalate).length;
   const activeTickets = tickets.filter((t) => t.status !== "deleted_by_citizen");
 
   return (
     <div
       className={`min-h-screen flex flex-col transition-colors ${
-        highContrast
-          ? "bg-black text-white"
-          : "bg-slate-50 text-slate-900"
+        highContrast ? "bg-black text-white" : "bg-[#FAFAF7] text-[#17130F]"
       } ${largeText ? "text-lg" : ""}`}
     >
       {/* ============================================================
           TOP HEADER BAR
           ============================================================ */}
       <header
-        className={`sticky top-0 z-30 border-b backdrop-blur-md ${
+        className={`sticky top-[3px] z-30 border-b backdrop-blur-md ${
           highContrast
             ? "bg-black/95 border-yellow-300"
-            : "bg-white/90 border-slate-200"
+            : "bg-white/95 border-[#E8E5E0]"
         }`}
       >
         <div className="mx-auto max-w-7xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          {/* Wordmark */}
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white font-bold text-lg shadow-xs">
-              आ
+            <div
+              className="flex h-9 w-9 items-center justify-center rounded-xl text-white font-bold text-lg shadow-sm"
+              style={{ background: "linear-gradient(135deg, #1E40C8 0%, #3B5FF0 100%)" }}
+            >
+              <Mic className="h-4 w-4" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-base font-bold tracking-tight">Awaaz</h1>
-                <span className="hidden sm:inline-block text-xs text-slate-500 font-medium">
-                  Voice Civic Closure Auditor
+                <h1 className="text-base font-bold tracking-tight" style={{ fontFamily: "var(--font-heading)" }}>
+                  Awaaz
+                </h1>
+                <span className="hidden sm:inline-block text-xs text-[#7A7570] font-medium">
+                  Civic Closure Auditor
                 </span>
               </div>
             </div>
-            <DemoModeBadge
-              dayOffset={dayOffset}
-              isOfflineFallback={isOfflineFallback}
-            />
+            <DemoModeBadge dayOffset={dayOffset} isOfflineFallback={isOfflineFallback} />
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             {/* Language Switcher */}
             <div
-              className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5"
+              className="inline-flex rounded-full border border-[#E8E5E0] bg-[#F1F1EA] p-0.5"
               role="group"
               aria-label="Select voice language"
             >
@@ -253,10 +237,10 @@ export default function HomePage() {
                   key={opt.code}
                   type="button"
                   onClick={() => voice.setLanguage(opt.code)}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                  className={`px-3 py-1 text-xs font-semibold rounded-full transition-colors cursor-pointer indic ${
                     voice.language === opt.code
-                      ? "bg-white text-slate-900 shadow-xs"
-                      : "text-slate-600 hover:text-slate-900"
+                      ? "bg-white text-[#17130F] shadow-sm"
+                      : "text-[#7A7570] hover:text-[#17130F]"
                   }`}
                 >
                   {opt.label}
@@ -269,10 +253,10 @@ export default function HomePage() {
               type="button"
               onClick={() => setHighContrast((v) => !v)}
               aria-pressed={highContrast}
-              className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
+              className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium cursor-pointer transition-colors ${
                 highContrast
                   ? "bg-yellow-300 text-black border-yellow-300"
-                  : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                  : "border-[#E8E5E0] bg-white text-[#7A7570] hover:bg-[#FAFAF7]"
               }`}
               title="Toggle High Contrast"
             >
@@ -284,10 +268,10 @@ export default function HomePage() {
               type="button"
               onClick={() => setLargeText((v) => !v)}
               aria-pressed={largeText}
-              className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
+              className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium cursor-pointer transition-colors ${
                 largeText
-                  ? "bg-slate-900 text-white border-slate-900"
-                  : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                  ? "bg-[#17130F] text-white border-[#17130F]"
+                  : "border-[#E8E5E0] bg-white text-[#7A7570] hover:bg-[#FAFAF7]"
               }`}
               title="Toggle Large Text"
             >
@@ -295,17 +279,18 @@ export default function HomePage() {
               <span className="hidden md:inline">Large</span>
             </button>
 
-            {/* Navigation Links */}
+            {/* Nav links */}
             <Link
               href="/officer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E5E0] bg-white px-3 py-1.5 text-xs font-semibold text-[#3D3630] hover:bg-[#FAFAF7] transition-colors"
             >
               <ClipboardList className="h-3.5 w-3.5" aria-hidden="true" />
               Officer Console
             </Link>
             <Link
               href="/scoreboard"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:opacity-90"
+              style={{ background: "#1E40C8" }}
             >
               <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
               Scoreboard
@@ -331,33 +316,34 @@ export default function HomePage() {
           ============================================================ */}
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* ----------------------------------------------------------
-            LEFT PANEL: CITIZEN VOICE EXPERIENCE (7 cols on lg)
+            LEFT PANEL: CITIZEN VOICE EXPERIENCE (7 cols)
             ---------------------------------------------------------- */}
         <section
           aria-label="Citizen Voice Filing"
           className="lg:col-span-7 flex flex-col gap-4"
         >
-          {/* Demo Presets & Same-Ticket Language Test Bar */}
+          {/* Story Presets Bar */}
           <div
-            className={`rounded-xl border p-3.5 space-y-2.5 ${
+            className={`rounded-[20px] border p-4 space-y-3 ${
               highContrast
                 ? "bg-black border-yellow-300"
-                : "bg-white border-slate-200 shadow-xs"
+                : "bg-white border-[#E8E5E0]"
             }`}
+            style={{ boxShadow: "0 1px 4px rgba(23,19,15,0.06)" }}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 uppercase tracking-wider">
-                <Sparkles className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#7A7570] uppercase tracking-wider">
+                <Sparkles className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
                 One-Click Story Presets
               </span>
               <div className="flex items-center gap-1.5">
-                <span className="text-[11px] text-slate-500">Same-Ticket Test:</span>
+                <span className="text-[11px] text-[#7A7570]">Same-Ticket Test:</span>
                 {(["hi-IN", "mr-IN", "en-IN"] as Language[]).map((lang) => (
                   <button
                     key={lang}
                     type="button"
                     onClick={() => voice.runSameTicketLanguageTest(lang)}
-                    className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-200 cursor-pointer"
+                    className="rounded-full border border-[#E8E5E0] bg-[#F1F1EA] px-2.5 py-0.5 text-[11px] font-bold text-[#3D3630] hover:bg-[#E8E5E0] cursor-pointer transition-colors"
                     title="Test same Sector 17 Water complaint in this language"
                   >
                     {lang.split("-")[0].toUpperCase()}
@@ -367,22 +353,20 @@ export default function HomePage() {
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {(Object.keys(STORY_PRESETS) as Array<keyof typeof STORY_PRESETS>).map(
-                (key) => {
-                  const preset = STORY_PRESETS[key];
-                  return (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      onClick={() => voice.runStoryPreset(preset.id)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
-                    >
-                      <span>{preset.iconEmoji}</span>
-                      <span>{preset.labelEn}</span>
-                    </button>
-                  );
-                }
-              )}
+              {(Object.keys(STORY_PRESETS) as Array<keyof typeof STORY_PRESETS>).map((key) => {
+                const preset = STORY_PRESETS[key];
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => voice.runStoryPreset(preset.id)}
+                    className="inline-flex items-center gap-2 rounded-full border border-[#E8E5E0] bg-[#FAFAF7] px-4 py-2 text-xs font-semibold text-[#3D3630] hover:bg-[#F1F1EA] transition-colors cursor-pointer"
+                  >
+                    <span className="text-sm">{preset.iconEmoji}</span>
+                    <span>{preset.labelEn}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -394,16 +378,14 @@ export default function HomePage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 role="alert"
-                className="rounded-xl border-2 border-red-500 bg-red-50 p-4 flex items-center justify-between gap-3 text-red-950"
+                className="rounded-[20px] border-2 border-red-500 bg-red-50 p-4 flex items-center justify-between gap-3 text-red-950"
               >
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-600 text-white">
                     <PhoneCall className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold">
-                      Emergency Flagged — Call 112 Immediately
-                    </p>
+                    <p className="text-sm font-bold">Emergency Flagged — Call 112 Immediately</p>
                     <p className="text-xs text-red-800">
                       Detected urgent hazard
                       {voice.emergencyKeywords.length > 0
@@ -415,7 +397,7 @@ export default function HomePage() {
                 </div>
                 <a
                   href="tel:112"
-                  className="shrink-0 rounded-lg bg-red-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-red-700"
+                  className="shrink-0 rounded-[14px] bg-red-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-red-700"
                 >
                   Call 112
                 </a>
@@ -425,22 +407,26 @@ export default function HomePage() {
 
           {/* Main Voice Orb Card */}
           <div
-            className={`rounded-2xl border p-6 flex flex-col items-center gap-5 ${
+            className={`rounded-[24px] border p-6 flex flex-col items-center gap-5 ${
               highContrast
                 ? "bg-black border-yellow-300"
-                : "bg-white border-slate-200 shadow-sm"
+                : "bg-white border-[#E8E5E0]"
             }`}
+            style={{ boxShadow: "0 1px 4px rgba(23,19,15,0.06), 0 4px 16px rgba(23,19,15,0.04)" }}
           >
-            {/* FSM State Indicator + Reset */}
+            {/* FSM State Indicator + Controls */}
             <div className="w-full flex items-center justify-between text-xs">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-700">
-                State: {voice.conversation.id}
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-bold"
+                style={{ background: "#E6EEFF", color: "#1E40C8" }}
+              >
+                {voice.conversation.id}
               </span>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => voice.setShowTapAPicture(!voice.showTapAPicture)}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#7A7570] hover:text-[#17130F] cursor-pointer transition-colors"
                 >
                   <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
                   {voice.showTapAPicture ? "Hide Cards" : "Picture Cards"}
@@ -448,7 +434,7 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={voice.resetSession}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#7A7570] hover:text-[#17130F] cursor-pointer transition-colors"
                 >
                   <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                   Reset
@@ -469,15 +455,15 @@ export default function HomePage() {
             <Waveform
               audioLevel={voice.audioLevel}
               isActive={voice.orbState === "listening" || voice.orbState === "speaking"}
-              color={voice.orbState === "speaking" ? "#0ea5e9" : "#10b981"}
+              color={voice.orbState === "speaking" ? "#1E40C8" : "#1F4B43"}
             />
 
             {/* Spoken Assistant Prompt Bubble */}
             <div
-              className={`w-full rounded-xl border px-4 py-3 text-sm leading-relaxed ${
+              className={`w-full rounded-[16px] border px-4 py-3 citizen-text leading-relaxed indic ${
                 highContrast
                   ? "bg-zinc-900 border-yellow-300 text-yellow-100"
-                  : "bg-slate-50 border-slate-200 text-slate-800"
+                  : "bg-[#F7F4FF] border-[#E6DDFB] text-[#17130F]"
               }`}
               aria-live="polite"
             >
@@ -488,14 +474,17 @@ export default function HomePage() {
             {voice.matchedCluster &&
               (voice.conversation.id === "CHECK_DUPLICATE" ||
                 voice.conversation.id === "READ_BACK_CONFIRM") && (
-                <div className="w-full rounded-xl border border-sky-200 bg-sky-50 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div
+                  className="w-full rounded-[16px] border p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  style={{ background: "#F1F9F4", borderColor: "#CFE8D8" }}
+                >
                   <div className="flex items-start gap-2.5">
-                    <Layers className="h-5 w-5 text-sky-700 shrink-0 mt-0.5" aria-hidden="true" />
+                    <Layers className="h-5 w-5 shrink-0 mt-0.5" style={{ color: "#1F4B43" }} aria-hidden="true" />
                     <div>
-                      <p className="text-xs font-bold text-sky-950">
+                      <p className="text-xs font-bold" style={{ color: "#1F4B43" }}>
                         Nearby Cluster Found: {voice.matchedCluster.landmarkNormalized}
                       </p>
-                      <p className="text-xs text-sky-800">
+                      <p className="text-xs" style={{ color: "#3D7A6E" }}>
                         {voice.matchedCluster.householdCount} households already reported this. Join their cluster?
                       </p>
                     </div>
@@ -505,14 +494,16 @@ export default function HomePage() {
                       <button
                         type="button"
                         onClick={() => voice.joinDuplicateCluster(true)}
-                        className="rounded-lg bg-sky-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-800 cursor-pointer"
+                        className="rounded-[14px] px-3 py-1.5 text-xs font-semibold text-white cursor-pointer transition-colors hover:opacity-90"
+                        style={{ background: "#1F4B43" }}
                       >
                         Yes, Join
                       </button>
                       <button
                         type="button"
                         onClick={() => voice.joinDuplicateCluster(false)}
-                        className="rounded-lg border border-sky-300 bg-white px-3 py-1.5 text-xs font-semibold text-sky-900 hover:bg-sky-100 cursor-pointer"
+                        className="rounded-[14px] border px-3 py-1.5 text-xs font-semibold cursor-pointer hover:opacity-80 transition-colors"
+                        style={{ borderColor: "#CFE8D8", background: "white", color: "#1F4B43" }}
                       >
                         Separate
                       </button>
@@ -528,7 +519,8 @@ export default function HomePage() {
                   type="button"
                   onClick={voice.confirmYes}
                   disabled={voice.isProcessing}
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50 cursor-pointer shadow-xs"
+                  className="inline-flex items-center gap-2 rounded-[14px] px-6 py-2.5 text-sm font-bold text-white disabled:opacity-50 cursor-pointer transition-all hover:opacity-90 hover:-translate-y-0.5"
+                  style={{ background: "#1F4B43", boxShadow: "0 4px 12px rgba(31,75,67,0.25)" }}
                 >
                   <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                   Yes, File Complaint
@@ -537,9 +529,9 @@ export default function HomePage() {
                   type="button"
                   onClick={voice.confirmNo}
                   disabled={voice.isProcessing}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-[14px] border border-[#E8E5E0] bg-white px-6 py-2.5 text-sm font-bold text-[#17130F] hover:bg-[#FAFAF7] disabled:opacity-50 cursor-pointer transition-colors"
                 >
-                  <XCircle className="h-4 w-4 text-rose-600" aria-hidden="true" />
+                  <XCircle className="h-4 w-4 text-rose-500" aria-hidden="true" />
                   No, Fix Detail
                 </button>
               </div>
@@ -551,26 +543,28 @@ export default function HomePage() {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="w-full rounded-xl border-2 border-emerald-500 bg-emerald-50 p-4 space-y-2 text-emerald-950"
+                  className="w-full rounded-[16px] border-2 p-4 space-y-2"
+                  style={{ borderColor: "#1F4B43", background: "#F1F9F4" }}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider" style={{ color: "#1F4B43" }}>
                       <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                       Complaint Filed — Voice Receipt
                     </span>
                     <Link
                       href={`/ticket/${voice.filedTicket.ticketCode}`}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800 underline hover:text-emerald-950"
+                      className="inline-flex items-center gap-1 text-xs font-semibold underline hover:opacity-80"
+                      style={{ color: "#1F4B43" }}
                     >
                       Track Status
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
                     </Link>
                   </div>
                   <div className="flex items-baseline gap-3">
-                    <span className="text-2xl font-mono font-extrabold tracking-widest text-emerald-900">
+                    <span className="text-2xl font-mono font-extrabold tracking-widest" style={{ color: "#1F4B43" }}>
                       {voice.filedTicket.ticketCode}
                     </span>
-                    <span className="text-xs text-emerald-800">
+                    <span className="text-xs" style={{ color: "#3D7A6E" }}>
                       (Spoken digit-by-digit • Day 3 callback scheduled)
                     </span>
                   </div>
@@ -605,7 +599,7 @@ export default function HomePage() {
         </section>
 
         {/* ----------------------------------------------------------
-            RIGHT PANEL: LIVE WARD CONSOLE & HONESTY GAP PREVIEW (5 cols)
+            RIGHT PANEL: LIVE WARD CONSOLE & HONESTY GAP (5 cols)
             ---------------------------------------------------------- */}
         <aside
           aria-label="Live Ward Console & Honesty Gap"
@@ -613,53 +607,56 @@ export default function HomePage() {
         >
           {/* Closure Honesty Gap Summary Card */}
           <div
-            className={`rounded-2xl border p-5 space-y-4 ${
-              highContrast
-                ? "bg-black border-yellow-300"
-                : "bg-white border-slate-200 shadow-xs"
+            className={`rounded-[24px] border p-5 space-y-4 ${
+              highContrast ? "bg-black border-yellow-300" : "bg-white border-[#E8E5E0]"
             }`}
+            style={{ boxShadow: "0 1px 4px rgba(23,19,15,0.06)" }}
           >
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-sm font-bold">
+                <h2 className="text-sm font-bold" style={{ fontFamily: "var(--font-heading)" }}>
                   Closure Honesty Gap {dayOffset > 0 ? `(Day +${dayOffset})` : ""}
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs" style={{ color: "#7A7570" }}>
                   Officer Claimed Fixed vs. Citizen Confirmed
                 </p>
               </div>
               <Link
                 href="/scoreboard"
-                className="text-xs font-semibold text-sky-700 hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold transition-colors hover:opacity-80"
+                style={{ color: "#1E40C8" }}
               >
-                Full Scoreboard →
+                Full Scoreboard
+                <ArrowRight className="h-3 w-3" />
               </Link>
             </div>
 
             <div className="space-y-3">
               {wardStats.map((w) => (
-                <div key={w.wardId} className="space-y-1">
+                <div key={w.wardId} className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold">
-                      {w.wardName} ({w.wardCode})
+                      {w.wardName} <span style={{ color: "#7A7570" }}>({w.wardCode})</span>
                     </span>
-                    <span className="font-mono text-[11px] text-slate-600">
-                      Claimed {w.officerClaimedPct}% · Confirmed {w.citizenConfirmedPct}% ·{" "}
-                      <strong className={w.honestyGap > 20 ? "text-rose-600" : "text-slate-800"}>
-                        Gap {w.honestyGap}%
+                    <span className="font-mono text-[11px]" style={{ color: "#7A7570" }}>
+                      {w.citizenConfirmedPct}% confirmed ·{" "}
+                      <strong
+                        style={{ color: w.honestyGap > 20 ? "#991B1B" : "#17130F" }}
+                      >
+                        {w.honestyGap}% gap
                       </strong>
                     </span>
                   </div>
-                  <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden flex">
+                  <div className="h-2 w-full rounded-full overflow-hidden flex" style={{ background: "#F1F1EA" }}>
                     <div
-                      className="h-full bg-emerald-500 transition-all"
-                      style={{ width: `${w.citizenConfirmedPct}%` }}
+                      className="h-full transition-all"
+                      style={{ width: `${w.citizenConfirmedPct}%`, background: "#1F4B43" }}
                       title={`Citizen Confirmed: ${w.citizenConfirmedPct}%`}
                     />
                     <div
-                      className="h-full bg-amber-400 transition-all"
-                      style={{ width: `${w.honestyGap}%` }}
-                      title={`Unconfirmed / Honesty Gap: ${w.honestyGap}%`}
+                      className="h-full transition-all"
+                      style={{ width: `${w.honestyGap}%`, background: "#FCD34D" }}
+                      title={`Honesty Gap: ${w.honestyGap}%`}
                     />
                   </div>
                 </div>
@@ -669,18 +666,20 @@ export default function HomePage() {
 
           {/* Active Community Clusters */}
           <div
-            className={`rounded-2xl border p-5 space-y-3 ${
-              highContrast
-                ? "bg-black border-yellow-300"
-                : "bg-white border-slate-200 shadow-xs"
+            className={`rounded-[24px] border p-5 space-y-3 ${
+              highContrast ? "bg-black border-yellow-300" : "bg-white border-[#E8E5E0]"
             }`}
+            style={{ boxShadow: "0 1px 4px rgba(23,19,15,0.06)" }}
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold flex items-center gap-1.5">
-                <Layers className="h-4 w-4 text-sky-600" aria-hidden="true" />
+              <h2
+                className="text-sm font-bold flex items-center gap-1.5"
+                style={{ fontFamily: "var(--font-heading)" }}
+              >
+                <Layers className="h-4 w-4" style={{ color: "#1E40C8" }} aria-hidden="true" />
                 Active Community Clusters
               </h2>
-              <span className="text-[11px] text-slate-500">Auto-grouped</span>
+              <span className="text-[11px]" style={{ color: "#7A7570" }}>Auto-grouped</span>
             </div>
 
             <div className="space-y-2">
@@ -696,19 +695,25 @@ export default function HomePage() {
 
           {/* Live Incoming Ticket Feed */}
           <div
-            className={`rounded-2xl border p-5 space-y-3 flex-1 ${
-              highContrast
-                ? "bg-black border-yellow-300"
-                : "bg-white border-slate-200 shadow-xs"
+            className={`rounded-[24px] border p-5 space-y-3 flex-1 ${
+              highContrast ? "bg-black border-yellow-300" : "bg-white border-[#E8E5E0]"
             }`}
+            style={{ boxShadow: "0 1px 4px rgba(23,19,15,0.06)" }}
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold">Live Ward Queue</h2>
+              <h2
+                className="text-sm font-bold"
+                style={{ fontFamily: "var(--font-heading)" }}
+              >
+                Live Ward Queue
+              </h2>
               <Link
                 href="/officer"
-                className="text-xs font-semibold text-sky-700 hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold transition-colors hover:opacity-80"
+                style={{ color: "#1E40C8" }}
               >
-                Open Officer Console →
+                Officer Console
+                <ArrowRight className="h-3 w-3" />
               </Link>
             </div>
 
@@ -722,32 +727,32 @@ export default function HomePage() {
                       initial={{ opacity: 0, y: -8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0 }}
-                      className="rounded-xl border border-slate-200 p-3 space-y-2 bg-white text-slate-900"
+                      className="rounded-[16px] border border-[#E8E5E0] p-3 space-y-2 bg-white"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <Link
                           href={`/ticket/${ticket.ticketCode}`}
-                          className="font-mono text-xs font-bold text-slate-700 hover:underline"
+                          className="font-mono text-xs font-bold hover:underline"
+                          style={{ color: "#1E40C8" }}
                         >
                           #{ticket.ticketCode}
                         </Link>
-                        <span
-                          className={`rounded-full border px-2 py-0.5 text-[10px] ${badge.cls}`}
-                        >
+                        <span className={badge.chipClass} style={{ fontSize: "10px", padding: "2px 8px" }}>
                           {badge.label}
                         </span>
                       </div>
-                      <p className="text-xs font-medium text-slate-800 line-clamp-2">
+                      <p className="text-xs font-medium line-clamp-2 indic" style={{ color: "#17130F" }}>
                         {ticket.summaryNative || ticket.summaryEn}
                       </p>
-                      <div className="flex items-center justify-between text-[11px] text-slate-500">
+                      <div className="flex items-center justify-between text-[11px]" style={{ color: "#7A7570" }}>
                         <span>{ticket.landmarkMatched ?? ticket.landmarkRaw}</span>
                         <div className="flex items-center gap-2">
                           {(ticket.status === "open" || ticket.status === "assigned") && (
                             <button
                               type="button"
                               onClick={() => handleQuickMarkFixed(ticket)}
-                              className="rounded bg-slate-900 px-2 py-0.5 text-[10px] font-semibold text-white hover:bg-slate-800 cursor-pointer"
+                              className="rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white cursor-pointer transition-colors hover:opacity-90"
+                              style={{ background: "#1F4B43" }}
                             >
                               Mark Fixed
                             </button>
@@ -757,12 +762,11 @@ export default function HomePage() {
                             onClick={() => {
                               setAuditTicket(ticket);
                               setAuditEvents(
-                                ticket.events?.length
-                                  ? ticket.events
-                                  : buildFallbackEvents(ticket)
+                                ticket.events?.length ? ticket.events : buildFallbackEvents(ticket)
                               );
                             }}
-                            className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
+                            className="inline-flex items-center gap-0.5 text-[10px] font-semibold hover:text-[#17130F] cursor-pointer transition-colors"
+                            style={{ color: "#7A7570" }}
                           >
                             <FileSearch className="h-3 w-3" aria-hidden="true" />
                             Audit
@@ -779,11 +783,14 @@ export default function HomePage() {
       </main>
 
       {/* ============================================================
-          FOOTER (Privacy + Phase 2 Roadmap Note)
+          FOOTER
           ============================================================ */}
-      <footer className="border-t border-slate-200 bg-white/80 py-3 px-4 text-center text-xs text-slate-500">
+      <footer
+        className="border-t py-3 px-4 text-center text-xs"
+        style={{ borderColor: "#E8E5E0", background: "white", color: "#7A7570" }}
+      >
         Awaaz never stores raw citizen audio • Phone numbers masked •{" "}
-        <span className="font-medium text-slate-700">
+        <span className="font-medium" style={{ color: "#3D3630" }}>
           Roadmap: WhatsApp / IVR / BMC MARG integration (Phase 2)
         </span>
       </footer>
