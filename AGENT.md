@@ -7,25 +7,26 @@
 
 **App Goal**: Awaaz is a civic grievance **Closure Auditor**. It surfaces the "Closure Honesty Gap" — the delta between what officers claim is fixed vs. what citizens actually confirm is resolved — using voice-first multilingual interaction (English, Hindi, Marathi).
 
-**Current Build Phase**: Phase 5 — Public Transparency, Polish & Verification (COMPLETE — MVP READY)
+**Current Build Phase**: Final Polish (Phases 1–4 COMPLETE — DEPLOY-READY)
 
 **Target Date**: 30 Nov 2026 (MVP), 13 Dec 2026 (Finale Phase 2)
 
-**Framework**: Next.js 15 (App Router) + TypeScript (strict)
+**Framework**: Next.js 16.4.6 (App Router) + TypeScript (strict)
 
 **Locked Stack**:
 | Layer | Technology |
 |---|---|
-| Framework | Next.js 15, App Router, TypeScript strict |
-| UI | Tailwind CSS, shadcn/ui, Framer Motion |
+| Framework | Next.js 16.4.6, App Router, TypeScript strict |
+| UI | Tailwind CSS v4, shadcn/ui, Framer Motion, light-theme tokens (`#17130F` ink, `#FAFAF7` surface, `#1E40C8` CTA, `#F7F4FF` lavender, `#F1F9F4` mint) |
 | Charts | Recharts |
-| Font | Noto Sans (Latin + Devanagari) |
+| Fonts | Plus Jakarta Sans (UI), Instrument Serif (accent), Noto Sans (Latin + Devanagari) |
 | Database | Supabase (PostgreSQL + Realtime) |
-| STT | Sarvam Saaras v3 → Browser SpeechRecognition (fallback) |
-| TTS | Sarvam Bulbul v3 → Browser SpeechSynthesis (fallback) |
+| STT | `STT_PROVIDER`: Wispr Flow WebSocket (STT-only, server-minted short-lived token) → Sarvam Saaras v3 → Browser SpeechRecognition |
+| TTS | `TTS_PROVIDER`: Sarvam Bulbul (native script, `0.9x` pace, phrase cache) → Browser SpeechSynthesis |
 | LLM | Gemini 2.5 Flash via `src/lib/llm.ts` (swappable) |
 | Validation | Zod (all API request/response schemas) |
 | Rate Limiting | In-memory per-IP (`src/lib/rateLimit.ts`) |
+| Testing | Node built-in `node --test` (`npm test` — 19/19 unit tests) |
 
 **Required ENV Vars** (names only — never commit values):
 ```
@@ -34,6 +35,11 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY
 SUPABASE_SERVICE_ROLE_KEY
 SARVAM_API_KEY
 GEMINI_API_KEY
+WISPR_API_KEY
+STT_PROVIDER
+TTS_PROVIDER
+NEXT_PUBLIC_DEMO_MODE
+NEXT_PUBLIC_SHOW_DEBUG_VOICE
 ```
 
 ---
@@ -154,6 +160,8 @@ d:\Projects\Awaaz\
 ## 5. Changelog
 
 | Date/Step | Summary | Files Modified |
+|---|---|---|
+| 2026-11-29 / Final Polish | **Phases 1–4 COMPLETE.** Added Wispr Flow STT WebSocket adapter + server token mint (`/api/voice/wispr-token`, `src/lib/providers/*`), `/debug/voice` (dev-only), `/api/health`, CSP header, light-theme UI redesign (`Plus Jakarta Sans`, `Instrument Serif`, `#1E40C8`/`#F7F4FF`/`#F1F9F4` tokens), 19 unit tests (`npm test`), `README.md`, and `AUDIT_REPORT.md`. Verified: `npm run type-check` (0 errors), `npm test` (19/19), `npm run build` (exit 0, 14 routes), `.next/static/` secret scan (0 leaks). | `src/lib/providers/*`, `app/api/voice/wispr-token/route.ts`, `app/api/health/route.ts`, `app/debug/voice/page.tsx`, `app/layout.tsx`, `app/globals.css`, `app/page.tsx`, `app/officer/page.tsx`, `app/scoreboard/page.tsx`, `next.config.ts`, `src/__tests__/*`, `scripts/test-register.mjs`, `README.md`, `AUDIT_REPORT.md`, `AGENT.md` |
 |---|---|---|
 | 2026-11-29 / Phase 5 | **Phase 5 COMPLETE.** Public Transparency, Polish & Full Verification done. Created `components/HonestyGapChart.tsx` (Recharts bar chart) and `app/scoreboard/page.tsx` (Ward Scoreboard, side-by-side comparison, anonymous-by-default banner, Time-Travel Slider, one-click CSV Export). Removed experimental `cacheComponents` from `next.config.ts` so `new Date()` in client components builds cleanly. Verified: `tsc --noEmit` (0 errors), `npm run build` (exit 0, all 11 routes), security key scan (0 exposed server keys). | `components/HonestyGapChart.tsx`, `app/scoreboard/page.tsx`, `next.config.ts`, `AGENT.md` |
 | 2026-11-29 / Phase 4 | **Phase 4 COMPLETE.** Officer Console, Accountability Loop & Time-Travel built. TypeScript strict: 0 errors. Created `src/lib/demoSeed.ts` (shared client fallback seed + audit builder), `components/TimeTravelSlider.tsx` (Day 0→3→7→14), `components/ClusterCard.tsx` (Framer Motion highlight), `components/AuditTrailDrawer.tsx` (immutable timeline), `components/OfficerQueue.tsx` (priority-sorted queue + SLA clock + `Mark Fixed → awaiting_citizen_confirmation` + simulated callbacks), `app/officer/page.tsx` (Supabase Realtime + Ward filter + Time-Travel + Callbacks), `app/ticket/[code]/page.tsx` (public status + citizen voice callback + audit trail), and wired `TimeTravelSlider` + `AuditTrailDrawer` + `ClusterCard` into `app/page.tsx`. | `src/lib/demoSeed.ts`, `components/TimeTravelSlider.tsx`, `components/ClusterCard.tsx`, `components/AuditTrailDrawer.tsx`, `components/OfficerQueue.tsx`, `app/officer/page.tsx`, `app/ticket/[code]/page.tsx`, `app/page.tsx` |

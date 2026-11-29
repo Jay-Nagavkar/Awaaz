@@ -89,13 +89,35 @@ Server generates native-script text (Devanagari for hi/mr)
 
 ## PHASE 2 — UI Redesign
 
-> Status: In Progress
+> Status: ✅ Complete (2026-11-29)
+
+| File | Change |
+|---|---|
+| `app/layout.tsx` | Added `Plus Jakarta Sans` + `Instrument Serif` + `Noto Sans` (Devanagari/Latin), thin `#1E40C8` top accent bar |
+| `app/globals.css` | Added light-theme design tokens (`#17130F` ink, `#FAFAF7` surface, `#1E40C8` CTA blue, `#F7F4FF` lavender, `#F1F9F4` mint, `#FFF1DC` cream, `#F1F1EA` greige, `#E9DAFF` lilac, `#F8D5EF` pink), `24px` card radii, `999px` pills, `14px` buttons, `prefers-reduced-motion` |
+| `app/page.tsx` | Redesigned split-screen citizen voice workspace with new tokens, pill chips, lavender prompt card, mint receipt/cluster cards |
+| `app/officer/page.tsx` | Redesigned Officer Console with pastel cards, pill ward filters, Honesty Gap bars, simulated callbacks |
+| `app/scoreboard/page.tsx` | Redesigned Public Transparency Scoreboard with KPI cards, lavender Honesty Gap highlight card, mint privacy banner |
 
 ---
 
-## PHASE 3 — Full Audit
+## PHASE 3 — Full Audit, Tests & Deploy Readiness
 
-> Status: Pending
+> Status: ✅ Complete (2026-11-29)
+
+### Test Results (Observed)
+
+| Check | Command | Result |
+|---|---|---|
+| TypeScript strict | `npm run type-check` (`tsc --noEmit`) | ✅ 0 errors |
+| Unit test suite | `npm test` (`node --import ./scripts/test-register.mjs --test src/__tests__/*.test.ts`) | ✅ 19/19 passed across 4 suites (`stateMachine`, `yesNo`, `clock`, `clustering`) in ~252ms |
+| Production build | `npm run build` | ✅ Exit 0 — all 14 routes built |
+| Secret bundle scan | `Select-String` on `.next/static/**/*` | ✅ 0 matches for `SARVAM_API_KEY`, `GEMINI_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `WISPR_API_KEY` |
+| Dependency audit | `npm audit --audit-level=high` | ⚠️ 2 high (`zod <4.6.6` transitive via `@google/genai`, requires breaking major upgrade to fix) |
+
+### Security & Config Additions
+- Added `Content-Security-Policy` header in `next.config.ts` allowing `microphone=(self)`, `wss://platform-api.wisprflow.ai`, `https://api.sarvam.ai`, and `https://*.supabase.co`.
+- Updated `README.md` with full setup, env var table, verification commands, and Vercel deployment steps.
 
 ---
 
