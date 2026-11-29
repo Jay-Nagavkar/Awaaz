@@ -7,7 +7,7 @@
 
 **App Goal**: Awaaz is a civic grievance **Closure Auditor**. It surfaces the "Closure Honesty Gap" — the delta between what officers claim is fixed vs. what citizens actually confirm is resolved — using voice-first multilingual interaction (English, Hindi, Marathi).
 
-**Current Build Phase**: Phase 2 — Core Engines & API Routes (COMPLETE)
+**Current Build Phase**: Phase 5 — Public Transparency, Polish & Verification (COMPLETE — MVP READY)
 
 **Target Date**: 30 Nov 2026 (MVP), 13 Dec 2026 (Finale Phase 2)
 
@@ -58,12 +58,12 @@ d:\Projects\Awaaz\
 │   ├── page.tsx                      ← Split-screen demo homepage
 │   ├── globals.css                   ← Tailwind v4 + shadcn/ui CSS vars
 │   ├── scoreboard/
-│   │   └── page.tsx                  ← Ward Scoreboard + Honesty Gap [PHASE 5]
+│   │   └── page.tsx                  ← ✅ Ward Scoreboard + Honesty Gap + CSV Export
 │   ├── ticket/
 │   │   └── [code]/
-│   │       └── page.tsx              ← Public ticket status page [PHASE 4]
+│   │       └── page.tsx              ← ✅ Public ticket status + citizen callback page
 │   ├── officer/
-│   │   └── page.tsx                  ← Officer console [PHASE 4]
+│   │   └── page.tsx                  ← ✅ Officer console (Realtime + Time-Travel + Callbacks)
 │   └── api/
 │       ├── voice/
 │       │   ├── stt/route.ts          ← STT: Sarvam → WebSpeech fallback [PHASE 2]
@@ -86,10 +86,22 @@ d:\Projects\Awaaz\
 │       ├── clock.ts                  ← Simulated day offset engine [PHASE 2]
 │       ├── rateLimit.ts              ← In-memory per-IP rate limiter [PHASE 2]
 │       ├── landmarks.ts              ← Fuzzy landmark matching [PHASE 2]
-│       └── clustering.ts             ← Rule-based cluster grouping [PHASE 2]
+│       ├── clustering.ts             ← Rule-based cluster grouping [PHASE 2]
+│       └── demoSeed.ts               ← ✅ Shared client fallback seed data
 ├── components/
 │   ├── ui/                           ← ✅ shadcn/ui base components (button.tsx etc.)
-│   └── [feature components]          ← VoiceOrb, Waveform, etc. [PHASE 3+]
+│   ├── DemoModeBadge.tsx             ← ✅ "Simulated Demo Mode" badge + day offset
+│   ├── VoiceOrb.tsx                  ← ✅ 4-state Framer Motion orb (idle/listening/thinking/speaking)
+│   ├── Waveform.tsx                  ← ✅ Canvas live audio level visualizer
+│   ├── EditableTranscript.tsx        ← ✅ Live editable transcript + slot chips + delete
+│   ├── TapAPicture.tsx               ← ✅ Large icon-card fallback (5 categories)
+│   ├── TimeTravelSlider.tsx          ← ✅ Day 0→3→7→14 slider + dynamic counters
+│   ├── ClusterCard.tsx               ← ✅ Cluster summary with merge highlight animation
+│   ├── AuditTrailDrawer.tsx          ← ✅ Append-only ticket_events drawer
+│   └── OfficerQueue.tsx              ← ✅ Priority-sorted officer queue + actions
+│   ├── HonestyGapChart.tsx           ← ✅ Recharts Closure Honesty Gap bar chart
+├── hooks/
+│   └── useVoiceSession.ts            ← ✅ Voice session hook (MediaRecorder + VAD + 3-tier fallback + Spacebar)
 └── lib/
     └── utils.ts                      ← ✅ shadcn/ui utility (cn() helper)
 ```
@@ -143,6 +155,9 @@ d:\Projects\Awaaz\
 
 | Date/Step | Summary | Files Modified |
 |---|---|---|
+| 2026-11-29 / Phase 5 | **Phase 5 COMPLETE.** Public Transparency, Polish & Full Verification done. Created `components/HonestyGapChart.tsx` (Recharts bar chart) and `app/scoreboard/page.tsx` (Ward Scoreboard, side-by-side comparison, anonymous-by-default banner, Time-Travel Slider, one-click CSV Export). Removed experimental `cacheComponents` from `next.config.ts` so `new Date()` in client components builds cleanly. Verified: `tsc --noEmit` (0 errors), `npm run build` (exit 0, all 11 routes), security key scan (0 exposed server keys). | `components/HonestyGapChart.tsx`, `app/scoreboard/page.tsx`, `next.config.ts`, `AGENT.md` |
+| 2026-11-29 / Phase 4 | **Phase 4 COMPLETE.** Officer Console, Accountability Loop & Time-Travel built. TypeScript strict: 0 errors. Created `src/lib/demoSeed.ts` (shared client fallback seed + audit builder), `components/TimeTravelSlider.tsx` (Day 0→3→7→14), `components/ClusterCard.tsx` (Framer Motion highlight), `components/AuditTrailDrawer.tsx` (immutable timeline), `components/OfficerQueue.tsx` (priority-sorted queue + SLA clock + `Mark Fixed → awaiting_citizen_confirmation` + simulated callbacks), `app/officer/page.tsx` (Supabase Realtime + Ward filter + Time-Travel + Callbacks), `app/ticket/[code]/page.tsx` (public status + citizen voice callback + audit trail), and wired `TimeTravelSlider` + `AuditTrailDrawer` + `ClusterCard` into `app/page.tsx`. | `src/lib/demoSeed.ts`, `components/TimeTravelSlider.tsx`, `components/ClusterCard.tsx`, `components/AuditTrailDrawer.tsx`, `components/OfficerQueue.tsx`, `app/officer/page.tsx`, `app/ticket/[code]/page.tsx`, `app/page.tsx` |
+| 2026-11-29 / Phase 3 | **Phase 3 COMPLETE.** Citizen Voice UI & Split-Screen Workspace built. TypeScript strict: 0 errors. Created `components/DemoModeBadge.tsx`, `components/VoiceOrb.tsx` (4 Framer Motion states + mic level), `components/Waveform.tsx` (Canvas visualizer), `components/EditableTranscript.tsx` (editable text + slot chips + delete), `components/TapAPicture.tsx` (5-category fallback), `hooks/useVoiceSession.ts` (MediaRecorder + VAD + 3-tier fallback + Spacebar shortcut + Story Presets + Same-Ticket Language Test + Duplicate Cluster check + Emergency 112 guardrail + Voice Receipt). Updated `app/page.tsx` (split-screen demo homepage) & `app/globals.css` (Noto Sans). | `app/globals.css`, `app/page.tsx`, `components/DemoModeBadge.tsx`, `components/VoiceOrb.tsx`, `components/Waveform.tsx`, `components/EditableTranscript.tsx`, `components/TapAPicture.tsx`, `hooks/useVoiceSession.ts` |
 | 2026-11-27 / Phase 2 | **Phase 2 COMPLETE.** All 7 core lib engines + 6 API routes built. TypeScript strict: 0 errors. Files: `src/lib/rateLimit.ts` (per-IP window rate limiter), `src/lib/landmarks.ts` (Fuse.js fuzzy match, 20+ Navi Mumbai landmarks, Hindi/Marathi/English aliases), `src/lib/clock.ts` (SimulatedDayOffset, SLA, Honesty Gap computation, pendingCallbacks, applySimulatedOffset), `src/lib/stateMachine.ts` (deterministic FSM, STATIC_PROMPTS in Devanagari, STORY_PRESETS, urgency detection), `src/lib/clustering.ts` (Jaccard similarity cluster match, increment builder), `src/lib/supabase.ts` (browser + server clients, row mappers, typed query helpers), `src/lib/llm.ts` (Gemini 2.5 Flash, Zod-validated extraction, yes/no classifier, native readback, rule-based fallbacks). API: `/api/voice/stt` (Sarvam Saaras v3 + browser fallback signal), `/api/voice/tts` (Sarvam Bulbul v2, in-memory phrase cache), `/api/llm/extract` (slot extraction + yesno mode), `/api/tickets` (GET/POST with cluster logic + audit event), `/api/tickets/[id]/action` (actor permission matrix, 6 actions, escalation, append-only audit), `/api/export/csv` (anonymized tickets + ward honesty summary). | `src/lib/rateLimit.ts`, `src/lib/landmarks.ts`, `src/lib/clock.ts`, `src/lib/stateMachine.ts`, `src/lib/clustering.ts`, `src/lib/supabase.ts`, `src/lib/llm.ts`, `app/api/voice/stt/route.ts`, `app/api/voice/tts/route.ts`, `app/api/llm/extract/route.ts`, `app/api/tickets/route.ts`, `app/api/tickets/[id]/action/route.ts`, `app/api/export/csv/route.ts` |
 | 2026-11-27 / Phase 1 | **Phase 1 COMPLETE.** Next.js 16.4.6 scaffold initialized. AGENT.md created. Supabase schema + seed created. `src/types/awaaz.ts` created. shadcn/ui initialized. All deps installed. Noto Sans configured. TypeScript strict: 0 errors. | AGENT.md, .env.example, supabase/schema.sql, supabase/seed.sql, src/types/awaaz.ts, app/layout.tsx, next.config.ts, package.json, .gitignore, components.json |
 
@@ -150,16 +165,16 @@ d:\Projects\Awaaz\
 
 ## 6. Security Mitigations Implemented
 
-- [ ] Server-only API keys (SARVAM, GEMINI, SUPABASE_SERVICE_ROLE) — never in `NEXT_PUBLIC_*`
-- [ ] In-memory per-IP rate limiter on all `/api/voice/*` and `/api/llm/*` routes
-- [ ] Zod validation on all API request/response schemas
-- [ ] Audio streaming: raw audio never stored server-side, only transcribed
-- [ ] Phone numbers masked at write time (e.g., `******4321`) — raw number never stored
-- [ ] `ticket_events` is append-only (no UPDATE/DELETE grants in DB)
-- [ ] Officers cannot directly set `confirmed_closed` — only citizens can confirm
-- [ ] Citizen `delete` action soft-deletes (`deleted_by_citizen`) with audit event
-- [ ] Public scoreboard shows zero citizen names or unmasked phones
-- [ ] `.env.local` in `.gitignore`
+- [x] Server-only API keys (SARVAM, GEMINI, SUPABASE_SERVICE_ROLE) — never in `NEXT_PUBLIC_*` (verified via codebase scan)
+- [x] In-memory per-IP rate limiter on all `/api/voice/*`, `/api/llm/*`, `/api/tickets/*`, and `/api/export/csv` routes
+- [x] Zod validation on all API request/response schemas
+- [x] Audio streaming: raw audio never stored server-side, only transcribed
+- [x] Phone numbers masked at write time (e.g., `******4321`) — raw number never stored
+- [x] `ticket_events` is append-only (no UPDATE/DELETE grants or policies in DB)
+- [x] Officers cannot directly set `confirmed_closed` — only citizens can confirm (`ALLOWED_ACTIONS` matrix in `/api/tickets/[id]/action`)
+- [x] Citizen `delete` action soft-deletes (`deleted_by_citizen`) with audit event
+- [x] Public scoreboard & CSV export show zero citizen names or unmasked phones
+- [x] `.env.local` in `.gitignore`
 
 ---
 
@@ -204,17 +219,34 @@ d:\Projects\Awaaz\
 - [x] `app/api/export/csv/route.ts` — Anonymized ticket CSV + ward honesty gap summary CSV; zero PII
 - [x] `TypeScript strict: 0 errors`
 
-### ⏭ Phase 3 — Next (Citizen Voice UI)
-Build in this order:
-1. `components/DemoModeBadge.tsx` — "Simulated Demo Mode" banner
-2. `components/VoiceOrb.tsx` — 4-state Framer Motion orb (idle/listening/thinking/speaking) + mic volume reactivity
-3. `components/Waveform.tsx` — Canvas-based live audio level visualizer
-4. `components/EditableTranscript.tsx` — Live editable transcript with field chips
-5. `components/TapAPicture.tsx` — Large icon-card fallback (Water/Garbage/Road/Pension/Electricity)
-6. `hooks/useVoiceSession.ts` — Full client-side voice session hook (MediaRecorder → STT → LLM → TTS → FSM)
-7. `app/page.tsx` — Split-screen homepage: Voice Panel (left) + Live Officer console + Honesty Gap (right)
-8. 3 Story Presets + Same-Language Test controls in demo bar
-9. `Hold Spacebar to Talk` keyboard shortcut
+### ✅ Phase 3 — COMPLETE (2026-11-29)
+- [x] `app/globals.css` — Noto Sans (Devanagari + Latin) font binding
+- [x] `components/DemoModeBadge.tsx` — "Simulated Demo Mode" badge with day offset & local seed indicator
+- [x] `components/VoiceOrb.tsx` — 4-state Framer Motion orb (`idle`, `listening` reactive to `audioLevel`, `thinking`, `speaking`)
+- [x] `components/Waveform.tsx` — Canvas-based live mic/speech waveform
+- [x] `components/EditableTranscript.tsx` — Live editable transcript, slot chips, inline day/affected edit, delete complaint button
+- [x] `components/TapAPicture.tsx` — 5-card icon fallback (Water, Garbage, Road/Manhole, Pension/Docs, Electricity)
+- [x] `hooks/useVoiceSession.ts` — Full client voice hook: MediaRecorder + VAD, 3-tier fallback (Sarvam → Browser WebSpeech → Story Presets), Hold Spacebar to Talk, Same-Ticket Language Test, Duplicate Cluster check, Emergency 112 detection, Voice Receipt
+- [x] `app/page.tsx` — Split-screen homepage (Citizen Voice Panel left + Live Ward Queue & Honesty Gap right, High-Contrast & Large-Text toggles)
+- [x] `TypeScript strict: 0 errors`
 
-### 📋 Phase 4 — Officer Console + Accountability Loop
-### 📋 Phase 5 — Scoreboard + Polish
+### ✅ Phase 4 — COMPLETE (2026-11-29)
+- [x] `src/lib/demoSeed.ts` — Shared client fallback wards, clusters, tickets, and `buildFallbackEvents()`
+- [x] `components/TimeTravelSlider.tsx` — `Day 0 → Day 3 → Day 7 → Day 14` slider with dynamic callback & escalation counts
+- [x] `components/ClusterCard.tsx` — Cluster summary card with Framer Motion merge highlight
+- [x] `components/AuditTrailDrawer.tsx` — Slide-over drawer for immutable `ticket_events` timeline
+- [x] `components/OfficerQueue.tsx` — Priority-sorted officer queue (urgency + cluster household_count + SLA age), `Assign`, `Request Info`, `Mark Fixed` (`awaiting_citizen_confirmation` only), and simulated callback buttons
+- [x] `app/officer/page.tsx` — Full Officer Console with Supabase Realtime, Ward filter, Simulated Callbacks, and Audit Trail drawer
+- [x] `app/ticket/[code]/page.tsx` — Public ticket status page with voice callback prompt, citizen confirm/reopen/delete, and audit timeline
+- [x] `app/page.tsx` — Wired `TimeTravelSlider`, `ClusterCard`, `AuditTrailDrawer`, and quick `Mark Fixed`
+- [x] `TypeScript strict: 0 errors`
+
+### ✅ Phase 5 — COMPLETE (2026-11-29)
+- [x] `components/HonestyGapChart.tsx` — Recharts Closure Honesty Gap bar chart
+- [x] `app/scoreboard/page.tsx` — Public Ward Scoreboard, side-by-side Ward Comparison table, anonymous-by-default notice, Time-Travel Slider, and one-click CSV Export
+- [x] `next.config.ts` — Removed experimental `cacheComponents` for clean Next 16 production build
+- [x] `TypeScript strict: 0 errors` + `npm run build` exited 0 (all 11 routes)
+- [x] Security key scan: 0 exposed server keys
+
+### 🚀 MVP Status: READY FOR DEMO
+Run `npm run dev` to start locally, or deploy to Vercel with `.env.local` values configured.
